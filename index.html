@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HLENS - Kính áp tròng cao cấp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-pink: #e3427d;
+      --primary-pink-hover: #c93269;
+      --text-dark: #222222;
+      --text-gray: #666666;
+      --bg-light: #fdf8fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background-color: #ffffff;
+    }
+
+    /* --- 1. THANH ĐIỀU HƯỚNG (HEADER & NAV) --- */
+    .topbar {
+      background-color: var(--primary-pink);
+      color: #ffffff;
+      padding: 14px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .btn-header-order {
+      background-color: #ffffff;
+      color: var(--primary-pink);
+      padding: 10px 26px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-header-order:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* --- 2. HERO BANNER --- */
+    .hero-banner {
+      width: 100%;
+      position: relative;
+      background-color: #fff5f8;
+      overflow: hidden;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      max-height: 560px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* --- 3. ĐẶT HÀNG NHANH & SẢN PHẨM CHÍNH (FAIRY BLUE) --- */
+    .featured-order-section {
+      max-width: 1140px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .order-box {
+      background-color: var(--primary-pink);
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(227, 66, 125, 0.2);
+    }
+
+    .order-box input,
+    .order-box select {
+      width: 100%;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .order-box input[readonly] {
+      background-color: #ececec;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .btn-submit-order {
+      display: block;
+      width: 65%;
+      margin: 10px auto 0;
+      padding: 12px;
+      background-color: #ffffff;
+      color: var(--primary-pink);
+      border: none;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-submit-order:hover {
+      transform: scale(1.03);
+    }
+
+    .featured-product-img {
+      border: 1.5px solid var(--primary-pink);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .featured-product-img img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .featured-product-info h2 {
+      color: var(--primary-pink);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .featured-product-info .price {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--text-dark);
+    }
+
+    .featured-product-info .desc {
+      color: #444444;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* --- 4. DANH SÁCH SẢN PHẨM --- */
+    .products-section {
+      max-width: 1140px;
+      margin: 70px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      color: var(--primary-pink);
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-thumb {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8f8f8;
+      margin-bottom: 15px;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-hot {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--primary-pink);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    .product-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    .product-card .card-price {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .btn-buy {
+      display: inline-block;
+      background-color: var(--primary-pink);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 28px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-buy:hover {
+      background-color: var(--primary-pink-hover);
+    }
+
+    /* --- 5. REVIEW KHÁCH HÀNG --- */
+    .review-section {
+      max-width: 800px;
+      margin: 80px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .review-section .section-title {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 25px;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f0f0f0;
+    }
+
+    .quote-badge {
+      position: absolute;
+      bottom: 0;
+      right: -4px;
+      width: 32px;
+      height: 32px;
+      background-color: var(--primary-pink);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      border: 2px solid #ffffff;
+    }
+
+    .review-text {
+      color: var(--text-gray);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .reviewer-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .reviewer-role {
+      font-size: 14px;
+      color: var(--text-gray);
+      margin-top: 2px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #ccc;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 10px;
+      background-color: var(--primary-pink);
+      border-color: var(--primary-pink);
+    }
+
+    /* --- 6. THÔNG TIN CHI TIẾT & CHÍNH SÁCH --- */
+    .info-policies {
+      background-color: var(--bg-light);
+      padding: 60px 20px;
+      margin-top: 60px;
+    }
+
+    .info-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .info-container h3 {
+      color: var(--primary-pink);
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .info-container ul, .info-container ol {
+      padding-left: 20px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .info-container li {
+      margin-bottom: 8px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .spec-table th, .spec-table td {
+      border: 1px solid #f0d5e0;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .spec-table th {
+      background-color: #fce8f0;
+      color: var(--primary-pink);
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      background-color: var(--primary-pink);
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+    }
+
+    /* Responsive cho điện thoại */
+    @media (max-width: 900px) {
+      .featured-order-section {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-container {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body id="dau-trang">
+
+  <!-- 1. HEADER & MENU -->
+  <header class="topbar">
+    <a class="brand" href="#dau-trang">HLENS</a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#dau-trang">Trang chủ</a>
+      <a href="#san-pham">Sản phẩm ▾</a>
+      <a href="https://thv3012.id.vn/lens-kinh-nghiem-chon-lens-cho-beginners">Bài viết ▾</a>
+      <a href="#review">Review</a>
+    </nav>
+    <a class="btn-header-order" href="#dat-hang">Đặt hàng ngay</a>
+  </header>
+
+  <!-- 2. HERO BANNER -->
+  <section class="hero-banner">
+    <img src="https://pos.nvncdn.com/018d1e-25426/bn/20261202_ABUWwRNG.webp?v=1796177549" alt="HLENS - Tự hào Việt Nam"
+         onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=80';}">
+  </section>
+
+  <!-- 3. FORM ĐẶT HÀNG & SẢN PHẨM NỔI BẬT FAIRY BLUE -->
+  <section id="dat-hang" class="featured-order-section">
+    <!-- Cột 1: Form đặt hàng hồng -->
+    <div class="order-box">
+      <form class="order-form" action="#" method="post" onsubmit="alert('Đặt hàng thành công!'); event.preventDefault();">
+        <input id="fullname" name="fullname" type="text" placeholder="Họ và tên" required>
+        <input id="phone" name="phone" type="tel" placeholder="Số điện thoại" pattern="0[0-9]{9}" required>
+        <input id="address" name="address" type="text" placeholder="Địa chỉ" required>
+        <input id="selected-product" name="product" type="text" value="FAIRY BLUE✨" readonly>
+        <input id="quantity" name="quantity" type="number" min="1" max="20" value="1" required>
+        <button type="submit" class="btn-submit-order">ĐẶT HÀNG</button>
+      </form>
+    </div>
+
+    <!-- Cột 2: Ảnh sản phẩm Fairy Blue -->
+    <div class="featured-product-img">
+      <img src="https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0q1sqtdkk2759" alt="Lens Fairy Blue"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://images.unsplash.com/photo-1583001809873-a128495da465?auto=format&fit=crop&w=900&q=80';}">
+    </div>
+
+    <!-- Cột 3: Mô tả sản phẩm -->
+    <div class="featured-product-info">
+      <h2 id="product-title">FAIRY BLUE✨</h2>
+      <p class="price" id="product-price">225,000 <span style="font-size: 13px;">VND</span></p>
+      <p class="desc" id="product-desc">
+        ~ Lens xanh tiên cá FAIRY BLUE Với màu sắc trong veo, thiết kế Hightlight, ánh nhũ nhẹ nhàng tạo độ bóng long lanh cho đôi mắt ~
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. DANH SÁCH SẢN PHẨM -->
+  <section id="san-pham" class="products-section">
+    <h2 class="section-title">Sản phẩm</h2>
+    <div class="product-grid">
+
+      <!-- Sản phẩm 1 -->
+      <article class="product-card">
+        <div class="product-thumb">
+          <span class="badge-hot">Nổi Bật</span>
+          <img src="https://pos.nvncdn.com/018d1e-25426/ps/Amie-Choco-1-Day-1.jpg?v=1796184190" alt="AMIE CHOCO"
+               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80';}">
+        </div>
+        <h3>AMIE CHOCO✨</h3>
+        <p class="card-price">60,500 <span style="font-size: 11px;">VND</span></p>
+        <a href="#dat-hang" class="btn-buy" onclick="chonSanPham('AMIE CHOCO✨', '60,500')">Mua hàng</a>
+      </article>
+
+      <!-- Sản phẩm 2 -->
+      <article class="product-card">
+        <div class="product-thumb">
+          <img src="https://pos.nvncdn.com/018d1e-25426/ps/Crystal-Pink-SiHy-1-Month-Basic.jpg?v=1796186996" alt="CRYSTAL PINK"
+               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80';}">
+        </div>
+        <h3>CRYSTAL PINK✨</h3>
+        <p class="card-price">60,500 <span style="font-size: 11px;">VND</span></p>
+        <a href="#dat-hang" class="btn-buy" onclick="chonSanPham('CRYSTAL PINK✨', '60,500')">Mua hàng</a>
+      </article>
+
+      <!-- Sản phẩm 3 -->
+      <article class="product-card">
+        <div class="product-thumb">
+          <img src="https://pos.nvncdn.com/018d1e-25426/ps/Nari-Choco-1-Day.jpg?v=1796191015" alt="NARI CHOCO"
+               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80';}">
+        </div>
+        <h3>NARI CHOCO✨</h3>
+        <p class="card-price">60,500 <span style="font-size: 11px;">VND</span></p>
+        <a href="#dat-hang" class="btn-buy" onclick="chonSanPham('NARI CHOCO✨', '60,500')">Mua hàng</a>
+      </article>
+
+      <!-- Sản phẩm 4 -->
+      <article class="product-card">
+        <div class="product-thumb">
+          <img src="https://pos.nvncdn.com/018d1e-25426/ps/Crystal-Gray-SiHy-1-Day.jpg?v=1796186860" alt="CRYSTAL GRAY"
+               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=80';}">
+        </div>
+        <h3>CRYSTAL GRAY✨</h3>
+        <p class="card-price">60,500 <span style="font-size: 11px;">VND</span></p>
+        <a href="#dat-hang" class="btn-buy" onclick="chonSanPham('CRYSTAL GRAY✨', '60,500')">Mua hàng</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 5. PHẦN REVIEW KHÁCH HÀNG -->
+  <section id="review" class="review-section">
+    <h2 class="section-title">REVIEW</h2>
+    <div class="avatar-wrapper">
+      <img src="https://i.pinimg.com/736x/9f/36/91/9f36916aaec621977f66612fef9e5f80.jpg" alt="Kim V"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';}">
+      <span class="quote-badge">”</span>
+    </div>
+    <p class="review-text">
+      " Thật lòng mà nói, mình thực sự rất ấn tượng với cặp lens này. Màu lên rất đẹp, ngay cả trên đôi mắt rất sẫm màu, và chúng mang lại cảm giác như bầu trời đêm hay cả một vũ trụ thu nhỏ vậy. "
+    </p>
+    <div class="reviewer-name">Kim V</div>
+    <div class="reviewer-role">Khách hàng</div>
+    <div class="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </section>
+
+  <!-- 6. THÔNG SỐ & CHÍNH SÁCH -->
+  <section id="bai-viet" class="info-policies">
+    <div class="info-container">
+      <div>
+        <h3>Thông tin sản phẩm & Quy trình đặt hàng</h3>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col">Thông tin</th>
+              <th scope="col">Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Dòng sản phẩm</th>
+              <td>Kính áp tròng thẩm mỹ cao cấp HLENS</td>
+            </tr>
+            <tr>
+              <th scope="row">Màu sắc nổi bật</th>
+              <td>Fairy Blue, Amie Choco, Crystal Pink, Nari Choco, Crystal Gray</td>
+            </tr>
+            <tr>
+              <th scope="row">Đường kính (DIA)</th>
+              <td>13.5mm – 14.2mm (Tự nhiên / Giãn nhẹ)</td>
+            </tr>
+            <tr>
+              <th scope="row">Giá bán</th>
+              <td>Từ 60.500 VND – 225.000 VND</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Chính sách mua hàng tại HLENS</h3>
+        <ul>
+          <li>Nguyên liệu silicone hydrogel êm ái, cấp ẩm tốt cho đôi mắt suốt ngày dài.</li>
+          <li>Tặng kèm khay đựng và dụng cụ đeo lens xinh xắn cho mỗi đơn hàng.</li>
+          <li>Hỗ trợ giao hàng tận nơi toàn quốc, đóng gói chống sốc cẩn thận.</li>
+          <li><u>Hỗ trợ đổi mới 1-1</u> nếu sản phẩm bị lỗi rách, xước từ nhà sản xuất.</li>
+        </ul>
+        <p style="margin-top: 15px; font-size: 14px;">
+          Liên hệ hỗ trợ: <a href="mailto:hlens@example.com" style="color: var(--primary-pink); font-weight: 600;">hlens@example.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><strong>HLENS</strong> - Kính áp tròng cao cấp<br>
+    Nâng niu và tôn vinh vẻ đẹp long lanh cho đôi mắt của bạn.</p>
+  </footer>
+
+  <!-- Script nhỏ giúp khi bấm "Mua hàng" ở dưới sẽ tự điền tên & giá lên Form đặt hàng -->
+  <script>
+    function chonSanPham(tenSP, giaSP) {
+      document.getElementById('selected-product').value = tenSP;
+      document.getElementById('product-title').innerText = tenSP;
+      document.getElementById('product-price').innerHTML = giaSP + ' <span style="font-size: 13px;">VND</span>';
+    }
+  </script>
+
+</body>
+</html>
